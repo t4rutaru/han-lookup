@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Han Lookup</title>
+  <meta name="description" content="Unicode Unihan Database をもとに、漢字の日本語・韓国語・ベトナム語・普通話・広東語・唐代中古音などの読みを一覧比較するツール。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f4e79'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff' font-family='serif'%3E漢%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#q">検索欄へ移動</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">漢</span>
+        <h1 class="brand-title">Han Lookup</h1>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="テーマを切り替え" title="ライト / ダーク切り替え">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="visually-hidden">検索</h2>
+      <form id="search-form" class="search-form" role="search" autocomplete="off">
+        <label for="q" class="visually-hidden">漢字または漢字を含む語句</label>
+        <div class="search-box">
+          <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" name="q" type="search" inputmode="text" lang="zh-Hant"
+                 placeholder="漢字"
+                 spellcheck="false" autocapitalize="off" autofocus>
+          <button type="button" id="clear-btn" class="icon-btn clear-btn" aria-label="入力をクリア" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="search-actions">
+          <button type="submit" class="btn btn-primary">検索</button>
+          <button type="button" id="sample-btn" class="btn btn-ghost">サンプル</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">…</p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="visually-hidden">検索結果</h2>
+      <div id="empty-state" class="empty-state">
+        <p class="empty-glyphs" aria-hidden="true">漢 字 学 越 日</p>
+        <p>漢字を入力</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="https://www.unicode.org/charts/unihan.html" target="_blank" rel="noopener">Unihan</a>
+        <span class="sep">·</span><span id="footer-version"></span>
+        <span class="sep">·</span><a href="https://www.unicode.org/license.txt" target="_blank" rel="noopener">License</a></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive" hidden></div>
+
+  <template id="card-template">
+    <article class="card">
+      <header class="card-head">
+        <div class="glyph-box">
+          <span class="glyph" lang="zh-Hant"></span>
+        </div>
+        <div class="card-meta">
+          <div class="card-meta-row">
+            <code class="codepoint"></code>
+            <span class="badges"></span>
+            <button type="button" class="icon-btn copy-all" aria-label="この漢字の全読みをコピー" title="すべての読みをコピー">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <p class="definition"></p>
+        </div>
+      </header>
+      <dl class="readings"></dl>
+      <details class="more">
+        <summary>その他</summary>
+        <dl class="readings readings-more"></dl>
+      </details>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
